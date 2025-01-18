@@ -14,6 +14,7 @@ from src.Trainer import Trainer
 from src.loss_functions import Dice_Segmentation_Loss
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
+print(f"Using {device} device")
 # collect data from path
 train_path = "./data/train"
 valid_path = "./data/validation"
@@ -78,9 +79,9 @@ segmentation_trainer = Trainer(
 # Alternative: Load prior trained model
 
 saved_model_path = "./models/epoch_49.pth"
-segmentation_trainer.load_model(saved_model_path)
+# segmentation_trainer.load_model(saved_model_path)
 
-# segmentation_trainer.train_model()
+segmentation_trainer.train_model()
 
 # 4. Save Values and evaluate - Plots
 

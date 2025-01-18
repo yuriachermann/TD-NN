@@ -41,13 +41,13 @@ def load_state_from_path(model, model_path, load_training, state_load):
     return model
 
 
-def save_model(model, optimizer, epoch, stats, savepath=None):
+def save_model(model, optimizer, epoch, stats, savepath=None, bin_extension=False):
     """ Saving model checkpoint """
 
     if(not os.path.exists("models")):
         os.makedirs("models")
     if savepath == None:
-        savepath = f"models/checkpoint_{model.__class__.__name__}_epoch_{epoch}.pth"
+        savepath = f"models/checkpoint_{model.__class__.__name__}_epoch_{epoch}.{bin_extension if 'bin' else 'pth'}"
 
     torch.save({
         'epoch': epoch,
